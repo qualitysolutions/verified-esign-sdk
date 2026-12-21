@@ -1,0 +1,14 @@
+# Accepted findings for the pip-audit dependency gate (.github/scripts/pip_audit_gate.py).
+#
+# Add an entry only after review, with the vulnerability id (PYSEC-, GHSA- or CVE-),
+# a statement of why it is acceptable here and what lifts it, and an expires date.
+# An expired entry fails the gate. Vulnerabilities without a fixed release do not
+# fail the gate and need no entry.
+#
+# [[ignore]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# package = "example"
+# statement = "Why it does not apply here, and what removes the need for this entry."
+# expires = 2027-03-31
+
+# No accepted findings.
