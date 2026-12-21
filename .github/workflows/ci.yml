@@ -35,8 +35,11 @@ jobs:
       - name: Audit dependencies (pip-audit)
         if: matrix.python-version == '3.13'
         run: |
-          pip install pip-audit==2.10.1 --quiet
-          python .github/scripts/pip_audit_gate.py .
+          # Own venv: pip-audit's dependencies (rich among them) must not end up
+          # in the Python environment the rest of this job uses.
+          python -m venv "$RUNNER_TEMP/pip-audit"
+          "$RUNNER_TEMP/pip-audit/bin/pip" install pip-audit==2.10.1 --quiet
+          "$RUNNER_TEMP/pip-audit/bin/python" .github/scripts/pip_audit_gate.py .
 
       - name: Type check (mypy --strict)
         run: mypy src/verified_esign
